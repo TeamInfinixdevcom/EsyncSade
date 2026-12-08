@@ -125,7 +125,7 @@ const styles = {
     minHeight: "100vh",
     minWidth: "100vw",
     background:
-      "radial-gradient(ellipse at 40% 40%, #181818 60%, #0ff 100%, #23243e 120%)",
+      "radial-gradient(ellipse at 18% 0%, #15213a 0%, #0b1220 48%, #070b14 100%)",
     overflowX: "hidden",
     overflowY: "auto",
   },

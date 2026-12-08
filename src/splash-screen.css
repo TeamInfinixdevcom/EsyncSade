@@ -6,8 +6,8 @@
   place-items: center;
   overflow: hidden;
   padding: 24px;
-  color: #fff5ff;
-  background: #020104;
+  color: #eff6ff;
+  background: #07111f;
   opacity: 1;
   transition: opacity 750ms ease;
 }
@@ -18,7 +18,7 @@
   z-index: 0;
   content: "";
   pointer-events: none;
-  background: radial-gradient(ellipse at center, rgba(99, 12, 88, 0.18), transparent 52%);
+  background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.2), transparent 52%);
 }
 
 .splash-screen__skyline {
@@ -28,14 +28,13 @@
   width: 100%;
   height: min(72vh, 650px);
   opacity: 0.34;
-  filter: drop-shadow(0 0 8px rgba(255, 65, 220, 0.3));
+  filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.22));
   pointer-events: none;
   mask-image: linear-gradient(to top, #000 48%, transparent 100%);
 }
 
 .splash-screen__palms {
-  fill: none;
-  stroke: #49ff58;
+  display: none;
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -63,7 +62,7 @@
   height: auto;
   margin: -40px auto -58px;
   object-fit: contain;
-  filter: drop-shadow(0 0 12px rgba(255, 35, 220, 0.36));
+  filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.28));
 }
 
 .splash-screen__brand {
@@ -72,18 +71,15 @@
   align-items: center;
   gap: 0.01em;
   margin: 0;
-  color: #fff8ff;
-  font-family: "Satisfy", "Brush Script MT", cursive;
-  font-size: clamp(3.8rem, 12vw, 7.8rem);
-  font-weight: 400;
-  line-height: 0.9;
+  color: #f8fbff;
+  font-family: "Sora", "Segoe UI", sans-serif;
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
   text-shadow:
     0 0 2px #fff,
-    0 0 8px #ff8af2,
-    0 0 19px #ff35df,
-    0 0 42px rgba(255, 32, 217, 0.8),
-    0 0 78px rgba(255, 32, 217, 0.44);
-  animation: splash-neon-glow 2.6s 1.3s ease-in-out infinite alternate;
+    0 0 15px rgba(59, 130, 246, 0.35);
 }
 
 .splash-screen__brand span:last-child {
@@ -95,15 +91,15 @@
   height: 2px;
   margin: 24px auto 0;
   border-radius: 99px;
-  background: linear-gradient(90deg, #ff41dc, #9a7dff 58%, #54e3ff);
-  box-shadow: 0 0 8px #ff41dc, 0 0 19px rgba(255, 65, 220, 0.78);
+  background: linear-gradient(90deg, #2563eb, #38bdf8 58%, #22c55e);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.32);
   transform-origin: center;
   animation: splash-line-in 1s 0.75s ease-out both;
 }
 
 .splash-screen__credit {
   margin: 24px 0 0;
-  color: rgba(255, 204, 249, 0.72);
+  color: rgba(191, 219, 254, 0.78);
   font-family: "Space Grotesk", "Segoe UI", sans-serif;
   font-size: clamp(0.66rem, 2.5vw, 0.82rem);
   font-weight: 500;

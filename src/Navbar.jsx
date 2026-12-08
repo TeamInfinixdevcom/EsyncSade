@@ -1,5 +1,5 @@
 import React from "react";
-import { isUserAdmin } from "./userProfile";
+import { getUserAgency, isGeneralAdmin, isUserAdmin } from "./userProfile";
 import "./navbar.css";
 
 const baseMenuItems = [
@@ -11,6 +11,8 @@ const baseMenuItems = [
 ];
 
 export default function Navbar({ onLogout, user, onSelect, activeSection }) {
+  const generalAdmin = isGeneralAdmin(user);
+  const agency = getUserAgency(user);
   const menuItems = isUserAdmin(user)
     ? [...baseMenuItems, { value: "Panel Admin", label: "Panel Admin", tone: "amber" }]
     : baseMenuItems;
@@ -32,7 +34,9 @@ export default function Navbar({ onLogout, user, onSelect, activeSection }) {
         <div className="app-navbar__account-copy">
           <span className="app-navbar__user-name">{user?.name || "Usuario"}</span>
           {user?.email && <span className="app-navbar__user-email">{user.email}</span>}
-          {user?.agencia && <span className="app-navbar__agency">Agencia: {user.agencia}</span>}
+          <span className="app-navbar__agency">
+            {generalAdmin ? "Vista global · Todas las agencias" : `Agencia activa: ${agency || "Sin asignar"}`}
+          </span>
         </div>
         <button type="button" className="app-navbar__logout" onClick={onLogout}>
           Cerrar sesión

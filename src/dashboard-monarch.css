@@ -33,18 +33,18 @@
 }
 
 .ops-panel--violet {
-  border-color: rgba(189, 52, 254, 0.24);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 0 24px rgba(189, 52, 254, 0.18);
+  border-color: rgba(59, 130, 246, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 0 20px rgba(59, 130, 246, 0.14);
 }
 
 .ops-panel--violet::before {
   background-image:
-    linear-gradient(rgba(189, 52, 254, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(189, 52, 254, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
 }
 
 .ops-panel--violet::after {
-  background: linear-gradient(180deg, rgba(189, 52, 254, 0.12), transparent);
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.12), transparent);
 }
 
 .ops-panel__content {
@@ -56,9 +56,9 @@
   position: relative;
   min-height: 164px;
   border-radius: 14px;
-  border: 1px solid rgba(189, 52, 254, 0.2);
+  border: 1px solid rgba(59, 130, 246, 0.2);
   background:
-    radial-gradient(circle at center, rgba(189, 52, 254, 0.13), transparent 42%),
+    radial-gradient(circle at center, rgba(59, 130, 246, 0.13), transparent 42%),
     linear-gradient(180deg, rgba(14, 10, 20, 0.92), rgba(15, 11, 22, 0.6));
   overflow: hidden;
 }
@@ -66,7 +66,7 @@
 .returns-chamber__ring {
   position: absolute;
   inset: 50% auto auto 50%;
-  border: 1px solid rgba(189, 52, 254, 0.26);
+  border: 1px solid rgba(59, 130, 246, 0.26);
   border-radius: 999px;
   transform: translate(-50%, -50%);
 }
@@ -94,8 +94,8 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #bd34fe;
-  box-shadow: 0 0 18px rgba(189, 52, 254, 0.8);
+  background: #2563eb;
+  box-shadow: 0 0 14px rgba(37, 99, 235, 0.45);
   transform: translate(-50%, -50%);
 }
 

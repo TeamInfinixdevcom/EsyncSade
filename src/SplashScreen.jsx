@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import logo from "./assets/infinix-logo-neon-gta.png";
+import logo from "./assets/infinix-logo-neon.png";
 import "./splash-screen.css";
 
 const SPLASH_DURATION_MS = 4000;
@@ -23,12 +23,12 @@ export default function SplashScreen({ onFinish }) {
       <svg className="splash-screen__skyline" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
           <linearGradient id="splash-skyline-neon" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0%" stopColor="#ff4bdd" />
-            <stop offset="52%" stopColor="#b36dff" />
-            <stop offset="100%" stopColor="#55eaff" />
+            <stop offset="0%" stopColor="#2563eb" />
+            <stop offset="52%" stopColor="#38bdf8" />
+            <stop offset="100%" stopColor="#22c55e" />
           </linearGradient>
         </defs>
-        <g fill="#070611" fillOpacity="0.88" stroke="url(#splash-skyline-neon)" strokeWidth="2">
+        <g fill="#07111f" fillOpacity="0.88" stroke="url(#splash-skyline-neon)" strokeWidth="2">
           <path d="M0 560V350h118v-35h50v35h128v210z" />
           <path d="M250 560V230h54v-34h36v34h124v330z" />
           <path d="M476 560V315h112v-24h46v24h94v245z" />

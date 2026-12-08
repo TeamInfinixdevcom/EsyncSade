@@ -8,9 +8,9 @@
   overflow: hidden;
   padding: 30px 18px;
   background:
-    radial-gradient(ellipse at 50% 16%, rgba(141, 45, 148, 0.2), transparent 38%),
+    radial-gradient(ellipse at 50% 16%, rgba(37, 99, 235, 0.2), transparent 38%),
     radial-gradient(ellipse at 50% 85%, rgba(37, 100, 148, 0.12), transparent 40%),
-    #07070d;
+    #07111f;
   color: #fbf7ff;
 }
 
@@ -21,8 +21,8 @@
   bottom: 4%;
   left: -10%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 69, 214, 0.28), rgba(88, 233, 255, 0.24), transparent);
-  box-shadow: 0 0 34px rgba(255, 69, 214, 0.16);
+  background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.28), rgba(56, 189, 248, 0.24), transparent);
+  box-shadow: 0 0 24px rgba(37, 99, 235, 0.14);
   content: "";
 }
 
@@ -36,9 +36,9 @@
   overflow: hidden;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: linear-gradient(180deg, #ff63c8 0%, #fc528c 45%, #8263f5 100%);
+  background: linear-gradient(180deg, #38bdf8 0%, #2563eb 50%, #172554 100%);
   opacity: 0.3;
-  filter: drop-shadow(0 0 30px rgba(255, 66, 195, 0.33));
+  filter: drop-shadow(0 0 26px rgba(37, 99, 235, 0.26));
   animation: loader-sun-breathe 5s ease-in-out infinite;
 }
 
@@ -74,7 +74,7 @@
   z-index: 1;
   width: min(100%, 480px);
   padding: clamp(26px, 5vw, 40px) clamp(22px, 5vw, 42px) 29px;
-  border: 1px solid rgba(255, 83, 216, 0.48);
+  border: 1px solid rgba(56, 189, 248, 0.42);
   border-radius: 19px;
   background:
     radial-gradient(ellipse at 100% 0%, rgba(80, 207, 237, 0.1), transparent 42%),
@@ -82,7 +82,7 @@
   box-shadow:
     0 26px 82px rgba(0, 0, 0, 0.62),
     0 0 0 1px rgba(91, 220, 255, 0.1) inset,
-    0 0 32px rgba(255, 72, 211, 0.16);
+    0 0 26px rgba(37, 99, 235, 0.14);
   text-align: center;
   animation: loader-card-enter 620ms cubic-bezier(0.2, 0.8, 0.25, 1) both;
 }
@@ -94,8 +94,8 @@
   left: 24px;
   height: 2px;
   border-radius: 0 0 5px 5px;
-  background: linear-gradient(90deg, transparent, #51e9ff, #ff54d7, transparent);
-  box-shadow: 0 0 13px rgba(255, 84, 215, 0.66);
+  background: linear-gradient(90deg, transparent, #38bdf8, #2563eb, transparent);
+  box-shadow: 0 0 13px rgba(56, 189, 248, 0.42);
   content: "";
 }
 

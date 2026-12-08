@@ -1,7 +1,7 @@
 .login-screen {
-  --login-pink: #ff54d7;
-  --login-cyan: #58e9ff;
-  --login-green: #43ff78;
+  --login-pink: #2563eb;
+  --login-cyan: #38bdf8;
+  --login-green: #22c55e;
   position: relative;
   isolation: isolate;
   display: grid;
@@ -12,10 +12,10 @@
   padding: 36px 20px;
   color: #f8f4ff;
   background:
-    radial-gradient(ellipse at 8% 0%, rgba(155, 67, 155, 0.12), transparent 34%),
+    radial-gradient(ellipse at 8% 0%, rgba(37, 99, 235, 0.16), transparent 34%),
     radial-gradient(ellipse at 94% 10%, rgba(59, 107, 174, 0.15), transparent 38%),
-    radial-gradient(ellipse at 50% 100%, rgba(112, 23, 101, 0.24), transparent 47%),
-    #080910;
+    radial-gradient(ellipse at 50% 100%, rgba(30, 64, 175, 0.18), transparent 47%),
+    #07111f;
 }
 
 .login-screen::before,
@@ -24,7 +24,7 @@
   z-index: -1;
   width: 290px;
   height: 290px;
-  border: 1px solid rgba(255, 84, 215, 0.13);
+  border: 1px solid rgba(37, 99, 235, 0.15);
   border-radius: 50%;
   content: "";
   pointer-events: none;
@@ -33,7 +33,7 @@
 .login-screen::before {
   top: -205px;
   left: -110px;
-  box-shadow: 0 0 80px rgba(255, 84, 215, 0.12), inset 0 0 70px rgba(255, 84, 215, 0.06);
+  box-shadow: 0 0 80px rgba(37, 99, 235, 0.14), inset 0 0 70px rgba(37, 99, 235, 0.06);
 }
 
 .login-screen::after {

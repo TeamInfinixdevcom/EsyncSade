@@ -42,6 +42,8 @@ export default function AdminPanel({ user }) {
   const [view, setView] = useState("dashboard");
   const [input, setInput] = useState("");
   const [series, setSeries] = useState([]);
+  const [seriesDuplicadas, setSeriesDuplicadas] = useState([]);
+  const [validandoSeries, setValidandoSeries] = useState(false);
   const [subiendo, setSubiendo] = useState(false);
   const [mensaje, setMensaje] = useState("");
   const [historial, setHistorial] = useState([]);
@@ -678,9 +680,73 @@ export default function AdminPanel({ user }) {
     });
   }, [generalAdmin, gruposUsuariosPorAgencia]);
 
-  const handleExtract = () => {
-    const result = extractSeries(input);
-    setSeries(result);
+  const buscarSeriesExistentes = async (seriesABuscar, agencia) => {
+    const db = getFirestore();
+    const encontradas = new Map();
+
+    // Firestore permite como máximo 30 valores en una consulta "in".
+    for (let i = 0; i < seriesABuscar.length; i += 30) {
+      const grupo = seriesABuscar.slice(i, i + 30);
+      const snap = await getDocs(query(
+        collection(db, "esims"),
+        where("agencia", "==", agencia),
+        where("serie", "in", grupo)
+      ));
+      snap.forEach((docu) => {
+        const row = docu.data();
+        const actuales = encontradas.get(row.serie) || [];
+        actuales.push({ id: docu.id, estado: row.estado || "sin estado" });
+        encontradas.set(row.serie, actuales);
+      });
+    }
+    return encontradas;
+  };
+
+  const handleExtract = async () => {
+    const extraidas = extractSeries(input);
+    const agencia = agenciaCargaActiva;
+    const repeticiones = new Map();
+    extraidas.forEach((serie) => repeticiones.set(serie, (repeticiones.get(serie) || 0) + 1));
+    const unicas = [...repeticiones.keys()];
+
+    if (!agencia) {
+      setMensaje("Debes seleccionar una agencia antes de validar las series.");
+      return;
+    }
+
+    setValidandoSeries(true);
+    setMensaje("");
+    try {
+      const existentes = await buscarSeriesExistentes(unicas, agencia);
+      const duplicadas = [];
+      const validas = [];
+
+      unicas.forEach((serie) => {
+        const copiasEnTexto = repeticiones.get(serie);
+        const copiasExistentes = existentes.get(serie) || [];
+        if (copiasEnTexto > 1 || copiasExistentes.length > 0) {
+          duplicadas.push({
+            serie,
+            motivo: copiasExistentes.length > 0 ? "Ya existe en inventario" : "Repetida en el texto",
+            estados: copiasExistentes.map((copia) => copia.estado),
+          });
+        } else {
+          validas.push(serie);
+        }
+      });
+
+      setSeries(validas);
+      setSeriesDuplicadas(duplicadas);
+      setMensaje(duplicadas.length
+        ? `${validas.length} series nuevas y ${duplicadas.length} duplicada(s). Solo se podrán subir las nuevas.`
+        : `${validas.length} series nuevas listas para subir.`);
+    } catch (err) {
+      setSeries([]);
+      setSeriesDuplicadas([]);
+      setMensaje(`Error al validar las series: ${err.message || "Intenta de nuevo."}`);
+    } finally {
+      setValidandoSeries(false);
+    }
   };
 
   const handleExtractUsims = () => {
@@ -704,31 +770,57 @@ export default function AdminPanel({ user }) {
     setMensaje("");
     try {
       const db = getFirestore();
-      // Crear lote
-      const loteRef = await addDoc(collection(db, "lotes"), {
+      // Se valida nuevamente justo antes de guardar: evita duplicados si otro admin cargó
+      // una serie entre la vista previa y este clic.
+      const existentes = await buscarSeriesExistentes(series, agenciaCargaActiva);
+      const seriesNuevas = series.filter((serie) => !existentes.has(serie));
+      const duplicadasAlGuardar = series
+        .filter((serie) => existentes.has(serie))
+        .map((serie) => ({
+          serie,
+          motivo: "Ya existe en inventario",
+          estados: existentes.get(serie).map((copia) => copia.estado),
+        }));
+
+      if (seriesNuevas.length === 0) {
+        setSeries([]);
+        setSeriesDuplicadas((prev) => [...prev, ...duplicadasAlGuardar]);
+        setMensaje("No se subió ninguna eSIM: todas las series ya existen en esta agencia.");
+        setSubiendo(false);
+        return;
+      }
+
+      const loteRef = doc(collection(db, "lotes"));
+      // Un lote puede superar 500 operaciones; se divide en bloques seguros para Firestore.
+      for (let i = 0; i < seriesNuevas.length; i += 499) {
+        const grupo = seriesNuevas.slice(i, i + 499);
+        const batch = writeBatch(db);
+        if (i === 0) {
+          batch.set(loteRef, {
         fecha: new Date().toISOString(),
-        cantidad: series.length,
+            cantidad: seriesNuevas.length,
         usuario: auth.currentUser?.email || "Desconocido",
         agencia: agenciaCargaActiva,
-        series
-      });
-      // Subir cada serie como documento en la colección 'esims', guardando el id del lote
-      for (const serie of series) {
-        await addDoc(collection(db, "esims"), {
+            series: seriesNuevas,
+          });
+        }
+        grupo.forEach((serie) => batch.set(doc(collection(db, "esims")), {
           serie,
           codigoBarras: serie,
           estado: "disponible",
           fechaCarga: new Date().toISOString(),
           agencia: agenciaCargaActiva,
           loteId: loteRef.id
-        });
+        }));
+        await batch.commit();
       }
-      setMensaje(`Se subieron ${series.length} eSIMs a la agencia ${agenciaCargaActiva}.`);
+      setMensaje(`Se subieron ${seriesNuevas.length} eSIMs a la agencia ${agenciaCargaActiva}.${duplicadasAlGuardar.length ? ` ${duplicadasAlGuardar.length} ya existían y no se subieron.` : ""}`);
       setSeries([]);
+      setSeriesDuplicadas((prev) => [...prev, ...duplicadasAlGuardar]);
       setInput("");
       fetchAgencias();
-    } catch {
-      setMensaje("Error al subir las series. Intenta de nuevo.");
+    } catch (err) {
+      setMensaje(`Error al subir las series: ${err.message || "Intenta de nuevo."}`);
     }
     setSubiendo(false);
   };
@@ -1496,24 +1588,46 @@ export default function AdminPanel({ user }) {
           <div style={{ maxHeight: '22vh', minHeight: 80, overflow: 'auto', marginBottom: '2vh' }}>
             <textarea
               value={input}
-              onChange={e => setInput(e.target.value)}
+              onChange={e => {
+                setInput(e.target.value);
+                setSeries([]);
+                setSeriesDuplicadas([]);
+                setMensaje("");
+              }}
               rows={5}
               placeholder="Pega aquí el texto con las series..."
               style={{ width: "100%", minHeight: 60, maxHeight: 100, padding: 10, borderRadius: 8, border: '1.5px solid #bd34fe', fontSize: 15, background: '#232323', color: '#fff', boxShadow: '0 2px 8px #bd34fe33', outline: 'none', resize: 'vertical' }}
             />
           </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10, marginBottom: 14 }}>
+            {[['1', 'Pega el lote', 'Copia las series de 20 dígitos.'], ['2', 'Valida', 'Detecta las que ya existen.'], ['3', 'Sube las nuevas', 'Solo las series aprobadas.']].map(([numero, titulo, detalle]) => (
+              <div key={numero} style={{ border: `1px solid ${numero === '3' ? '#00fff766' : '#bd34fe66'}`, borderRadius: 10, padding: '10px 12px', background: '#101018' }}>
+                <span style={{ display: 'inline-flex', width: 23, height: 23, alignItems: 'center', justifyContent: 'center', borderRadius: '50%', background: numero === '3' ? '#00fff7' : '#bd34fe', color: '#101018', fontWeight: 900, marginRight: 7 }}>{numero}</span>
+                <strong>{titulo}</strong><div style={{ color: '#cfc5d8', fontSize: 12, marginTop: 5 }}>{detalle}</div>
+              </div>
+            ))}
+          </div>
           <div style={{ display: 'flex', gap: '1vw', marginBottom: '2vh', flexWrap: 'wrap' }}>
             <button
               onClick={handleExtract}
-              style={{ flex: 1, background: 'linear-gradient(90deg, #00fff7 0%, #bd34fe 100%)', color: '#181818', border: 'none', borderRadius: 8, padding: '10px 0', fontWeight: 900, fontSize: 16, boxShadow: '0 2px 16px #00fff7cc', cursor: 'pointer', transition: 'background 0.2s', letterSpacing: 1, textShadow: '0 1px 8px #fff' }}
-            >Extraer y Ordenar Series</button>
+              disabled={validandoSeries}
+              style={{ flex: 1, background: 'linear-gradient(90deg, #00fff7 0%, #bd34fe 100%)', color: '#181818', border: 'none', borderRadius: 8, padding: '12px 0', fontWeight: 900, fontSize: 16, boxShadow: '0 2px 16px #00fff7aa', cursor: validandoSeries ? 'not-allowed' : 'pointer', opacity: validandoSeries ? .6 : 1, letterSpacing: 1 }}
+            >{validandoSeries ? "Validando inventario..." : "Validar lote"}</button>
             <button
               onClick={handleSubir}
-              style={{ flex: 1, background: 'linear-gradient(90deg, #bd34fe 0%, #00fff7 100%)', color: '#fff', border: 'none', borderRadius: 8, padding: '10px 0', fontWeight: 900, fontSize: 16, boxShadow: '0 2px 16px #bd34fecc', cursor: subiendo ? 'not-allowed' : 'pointer', opacity: subiendo ? 0.6 : 1, transition: 'background 0.2s', letterSpacing: 1, textShadow: '0 1px 8px #fff' }}
-            >{subiendo ? 'Subiendo...' : 'Subir eSIMs a la nube'}</button>
+              disabled={subiendo || validandoSeries || series.length === 0}
+              style={{ flex: 1, background: series.length ? 'linear-gradient(90deg, #16a34a 0%, #00c9b7 100%)' : '#3a3a3a', color: series.length ? '#061812' : '#aaa', border: 'none', borderRadius: 8, padding: '12px 0', fontWeight: 900, fontSize: 16, boxShadow: series.length ? '0 2px 16px #00c97a99' : 'none', cursor: subiendo || validandoSeries || !series.length ? 'not-allowed' : 'pointer', opacity: subiendo || validandoSeries || !series.length ? 0.55 : 1, letterSpacing: 1 }}
+            >{subiendo ? 'Subiendo...' : `Subir ${series.length} serie${series.length === 1 ? '' : 's'} nueva${series.length === 1 ? '' : 's'}`}</button>
           </div>
+          {(series.length > 0 || seriesDuplicadas.length > 0) && (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 10, marginBottom: 16 }}>
+              <div style={{ background: '#0d302233', border: '1px solid #22c55e66', borderRadius: 9, padding: '10px 12px' }}><div style={{ color: '#a6f5c5', fontSize: 12 }}>NUEVAS</div><strong style={{ color: '#22c55e', fontSize: 23 }}>{series.length}</strong></div>
+              <div style={{ background: '#3a2a1433', border: '1px solid #ffb34766', borderRadius: 9, padding: '10px 12px' }}><div style={{ color: '#ffe1b8', fontSize: 12 }}>DUPLICADAS</div><strong style={{ color: '#ffb347', fontSize: 23 }}>{seriesDuplicadas.length}</strong></div>
+              <div style={{ background: '#20202a', border: '1px solid #aaa', borderRadius: 9, padding: '10px 12px' }}><div style={{ color: '#d2d2da', fontSize: 12 }}>SERIES ÚNICAS</div><strong style={{ color: '#fff', fontSize: 23 }}>{series.length + seriesDuplicadas.length}</strong></div>
+            </div>
+          )}
           <div style={{ maxHeight: '22vh', minHeight: 60, overflow: 'auto', marginBottom: '2vh' }}>
-            <h3 style={{ color: '#bd34fe', marginBottom: 8 }}>Series encontradas ({series.length}):</h3>
+            <h3 style={{ color: '#bd34fe', marginBottom: 8 }}>Series nuevas listas para subir ({series.length}):</h3>
             <textarea
               value={series.join("\n")}
               readOnly
@@ -1521,6 +1635,16 @@ export default function AdminPanel({ user }) {
               style={{ width: "100%", minHeight: 40, maxHeight: 90, padding: 10, borderRadius: 8, border: '1.5px solid #bd34fe', fontSize: 15, background: '#232323', color: '#bd34fe', boxShadow: '0 2px 8px #bd34fe33', outline: 'none', resize: 'vertical' }}
             />
           </div>
+          {seriesDuplicadas.length > 0 && (
+            <div style={{ marginBottom: '2vh', padding: 12, border: '1px solid #ffb347', borderRadius: 8, background: '#3a2a1433' }}>
+              <h3 style={{ color: '#ffb347', margin: '0 0 8px' }}>Duplicadas: no se subirán ({seriesDuplicadas.length})</h3>
+              <div style={{ maxHeight: 140, overflow: 'auto', color: '#ffe1b8', fontFamily: 'monospace', whiteSpace: 'pre-wrap' }}>
+                {seriesDuplicadas.map(({ serie, motivo, estados }) =>
+                  `${serie} — ${motivo}${estados.length ? ` (${estados.join(', ')})` : ''}`
+                ).join('\n')}
+              </div>
+            </div>
+          )}
           {mensaje && <div style={{ color: '#00fff7', marginTop: 12, fontWeight: 700 }}>{mensaje}</div>}
           <div style={{ marginTop: 32 }}>
             <h3 style={{ color: '#ff34fc', marginBottom: 12 }}>Historial de lotes cargados</h3>

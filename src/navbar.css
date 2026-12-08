@@ -9,11 +9,11 @@
   align-items: center;
   gap: 16px 24px;
   padding: 16px clamp(16px, 3vw, 40px) 12px;
-  border-bottom: 1px solid rgba(255, 61, 220, 0.62);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.3);
   background:
     radial-gradient(ellipse at 12% 0%, rgba(226, 41, 194, 0.1), transparent 42%),
     linear-gradient(145deg, #08070c 0%, #12101b 58%, #07080e 100%);
-  box-shadow: 0 10px 28px rgba(255, 34, 208, 0.08), 0 1px 16px rgba(66, 226, 255, 0.1);
+  box-shadow: 0 10px 28px rgba(3, 12, 28, 0.32), 0 1px 16px rgba(56, 189, 248, 0.08);
 }
 
 .app-navbar__brand {
@@ -30,16 +30,16 @@
   height: 46px;
   flex: 0 0 46px;
   place-items: center;
-  border: 1px solid rgba(255, 68, 217, 0.76);
+  border: 1px solid rgba(56, 189, 248, 0.62);
   border-radius: 13px;
-  background: linear-gradient(145deg, rgba(255, 52, 214, 0.16), rgba(69, 220, 255, 0.08));
-  box-shadow: 0 0 16px rgba(255, 52, 214, 0.18), inset 0 0 13px rgba(69, 220, 255, 0.08);
-  color: #fff3fe;
+  background: linear-gradient(145deg, rgba(37, 99, 235, 0.18), rgba(56, 189, 248, 0.08));
+  box-shadow: 0 0 16px rgba(37, 99, 235, 0.16), inset 0 0 13px rgba(56, 189, 248, 0.08);
+  color: #eff6ff;
   font-family: "Sora", "Segoe UI", sans-serif;
   font-size: 1rem;
   font-weight: 800;
   letter-spacing: 0.05em;
-  text-shadow: 0 0 9px rgba(255, 83, 224, 0.9);
+  text-shadow: none;
 }
 
 .app-navbar__brand-copy {
@@ -47,7 +47,7 @@
 }
 
 .app-navbar__brand-name {
-  color: #fff5ff;
+  color: #eff6ff;
   font-family: "Sora", "Segoe UI", sans-serif;
   font-size: 1.02rem;
   font-weight: 800;
@@ -68,10 +68,10 @@
 
 .app-navbar__version {
   padding: 3px 8px;
-  border: 1px solid rgba(255, 72, 216, 0.4);
+  border: 1px solid rgba(56, 189, 248, 0.32);
   border-radius: 999px;
-  background: rgba(255, 54, 207, 0.09);
-  color: #ffb4ed;
+  background: rgba(37, 99, 235, 0.12);
+  color: #bae6fd;
   font-size: 0.59rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -116,17 +116,26 @@
 }
 
 .app-navbar__agency {
-  color: #7deeff;
-  font-size: 0.69rem;
+  display: inline-flex;
+  align-self: flex-end;
+  width: fit-content;
+  margin-top: 3px;
+  padding: 2px 7px;
+  border: 1px solid rgba(98, 234, 255, 0.32);
+  border-radius: 999px;
+  background: rgba(26, 75, 87, 0.18);
+  color: #a6f5ff;
+  font-size: 0.68rem;
+  font-weight: 700;
 }
 
 .app-navbar__logout {
   min-height: 40px;
   padding: 0.55rem 0.95rem;
-  border: 1px solid rgba(255, 106, 180, 0.56);
+  border: 1px solid rgba(148, 163, 184, 0.52);
   border-radius: 11px;
   background: rgba(28, 12, 26, 0.74);
-  color: #ffc2e9;
+  color: #cbd5e1;
   font: inherit;
   font-size: 0.78rem;
   font-weight: 700;
@@ -135,9 +144,9 @@
 }
 
 .app-navbar__logout:hover {
-  border-color: #ff73d7;
-  background: rgba(255, 57, 204, 0.16);
-  box-shadow: 0 0 16px rgba(255, 57, 204, 0.18);
+  border-color: #38bdf8;
+  background: rgba(37, 99, 235, 0.16);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.16);
   color: #fff;
 }
 
@@ -148,15 +157,15 @@
   width: 100%;
   overflow-x: auto;
   padding: 2px 1px 6px;
-  scrollbar-color: rgba(255, 71, 214, 0.45) rgba(255, 255, 255, 0.04);
+  scrollbar-color: rgba(56, 189, 248, 0.45) rgba(255, 255, 255, 0.04);
   scrollbar-width: thin;
 }
 
 .app-navbar__item {
-  --menu-accent: #ff55dc;
-  --menu-border: rgba(255, 85, 220, 0.42);
-  --menu-glow: rgba(255, 85, 220, 0.22);
-  --menu-active-bg: linear-gradient(115deg, #ff53d8, #b76af3);
+  --menu-accent: #7dd3fc;
+  --menu-border: rgba(56, 189, 248, 0.36);
+  --menu-glow: rgba(56, 189, 248, 0.18);
+  --menu-active-bg: linear-gradient(115deg, #2563eb, #38bdf8);
   position: relative;
   flex: 0 0 auto;
   min-height: 43px;
@@ -174,45 +183,45 @@
 }
 
 .app-navbar__item--pink {
-  --menu-accent: #ff67df;
-  --menu-border: rgba(255, 103, 223, 0.48);
-  --menu-glow: rgba(255, 83, 218, 0.26);
-  --menu-active-bg: linear-gradient(115deg, #ff55d8, #bf6cf3);
+  --menu-accent: #7dd3fc;
+  --menu-border: rgba(56, 189, 248, 0.42);
+  --menu-glow: rgba(56, 189, 248, 0.2);
+  --menu-active-bg: linear-gradient(115deg, #2563eb, #38bdf8);
 }
 
 .app-navbar__item--cyan {
   --menu-accent: #62eaff;
   --menu-border: rgba(98, 234, 255, 0.46);
   --menu-glow: rgba(76, 221, 255, 0.25);
-  --menu-active-bg: linear-gradient(115deg, #5deaff, #6996ff);
+  --menu-active-bg: linear-gradient(115deg, #2563eb, #38bdf8);
 }
 
 .app-navbar__item--violet {
-  --menu-accent: #c49aff;
-  --menu-border: rgba(196, 154, 255, 0.48);
-  --menu-glow: rgba(176, 119, 255, 0.26);
-  --menu-active-bg: linear-gradient(115deg, #c18cff, #ff7edb);
+  --menu-accent: #93c5fd;
+  --menu-border: rgba(96, 165, 250, 0.42);
+  --menu-glow: rgba(96, 165, 250, 0.2);
+  --menu-active-bg: linear-gradient(115deg, #1d4ed8, #60a5fa);
 }
 
 .app-navbar__item--rose {
-  --menu-accent: #ff91c5;
-  --menu-border: rgba(255, 145, 197, 0.48);
-  --menu-glow: rgba(255, 115, 184, 0.25);
-  --menu-active-bg: linear-gradient(115deg, #ff93c7, #ff66d7);
+  --menu-accent: #93c5fd;
+  --menu-border: rgba(96, 165, 250, 0.42);
+  --menu-glow: rgba(96, 165, 250, 0.2);
+  --menu-active-bg: linear-gradient(115deg, #1d4ed8, #60a5fa);
 }
 
 .app-navbar__item--teal {
   --menu-accent: #65f4d2;
   --menu-border: rgba(101, 244, 210, 0.43);
   --menu-glow: rgba(82, 239, 206, 0.24);
-  --menu-active-bg: linear-gradient(115deg, #61efc7, #63dfff);
+  --menu-active-bg: linear-gradient(115deg, #0f766e, #2dd4bf);
 }
 
 .app-navbar__item--amber {
-  --menu-accent: #ffd17d;
-  --menu-border: rgba(255, 209, 125, 0.46);
-  --menu-glow: rgba(255, 193, 105, 0.24);
-  --menu-active-bg: linear-gradient(115deg, #ffd17d, #ff9eaf);
+  --menu-accent: #bfdbfe;
+  --menu-border: rgba(96, 165, 250, 0.46);
+  --menu-glow: rgba(96, 165, 250, 0.22);
+  --menu-active-bg: linear-gradient(115deg, #1d4ed8, #38bdf8);
 }
 
 .app-navbar__item:hover {
@@ -241,7 +250,7 @@
 .app-navbar__item--active:hover {
   border-color: var(--menu-accent);
   background: var(--menu-active-bg);
-  box-shadow: 0 0 18px var(--menu-glow), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  box-shadow: 0 3px 12px var(--menu-glow), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
   color: #110a16;
   font-weight: 800;
 }
