@@ -745,6 +745,45 @@
     0 0 0 1px rgba(56, 189, 248, 0.13) inset;
 }
 
+/* La solicitud es la tarea principal: aprovecha el ancho de escritorio y evita scroll innecesario. */
+.form-card.form-card--request {
+  width: min(960px, 96vw);
+  padding: clamp(26px, 3vw, 38px);
+}
+
+.form-card--request .form-hero {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.form-card--request .form-hero__visual {
+  display: none;
+}
+
+.form-card--request .form-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.form-card--request .form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+}
+
+.form-card--request .form-grid > .form-hint {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 640px) {
+  .form-card.form-card--request {
+    width: min(560px, 100%);
+    padding: 20px 16px;
+  }
+
+  .form-card--request .form-tabs,
+  .form-card--request .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .form-card.form-card--request::before,
 .form-card.form-card--return::before {
   background: linear-gradient(90deg, #2563eb 0%, #38bdf8 52%, #22c55e 100%);
