@@ -25,21 +25,22 @@
 }
 
 .app-navbar__brand-mark {
-  display: grid;
-  width: 46px;
-  height: 46px;
-  flex: 0 0 46px;
-  place-items: center;
-  border: 1px solid rgba(56, 189, 248, 0.62);
-  border-radius: 13px;
-  background: linear-gradient(145deg, rgba(37, 99, 235, 0.18), rgba(56, 189, 248, 0.08));
-  box-shadow: 0 0 16px rgba(37, 99, 235, 0.16), inset 0 0 13px rgba(56, 189, 248, 0.08);
-  color: #eff6ff;
-  font-family: "Sora", "Segoe UI", sans-serif;
-  font-size: 1rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-shadow: none;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  border-radius: 11px;
+  background: #f8fafc;
+  box-shadow: 0 4px 14px rgba(3, 12, 28, 0.28);
+}
+
+.app-navbar__brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.45);
 }
 
 .app-navbar__brand-copy {
@@ -49,10 +50,19 @@
 .app-navbar__brand-name {
   color: #eff6ff;
   font-family: "Sora", "Segoe UI", sans-serif;
-  font-size: 1.02rem;
+  font-size: 1.08rem;
   font-weight: 800;
   letter-spacing: 0.015em;
   line-height: 1.2;
+}
+
+@media (min-width: 860px) {
+  .app-navbar__brand {
+    position: absolute;
+    top: 13px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
 }
 
 .app-navbar__brand-subline {

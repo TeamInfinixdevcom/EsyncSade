@@ -1,5 +1,6 @@
 import React from "react";
 import { getUserAgency, isGeneralAdmin, isUserAdmin } from "./userProfile";
+import infinixLogo from "./assets/INFINIX LOGO.png";
 import "./navbar.css";
 
 const baseMenuItems = [
@@ -20,7 +21,9 @@ export default function Navbar({ onLogout, user, onSelect, activeSection }) {
   return (
     <nav className="app-navbar" aria-label="Navegación principal">
       <div className="app-navbar__brand">
-        <div className="app-navbar__brand-mark" aria-hidden="true">III</div>
+        <div className="app-navbar__brand-mark">
+          <img src={infinixLogo} alt="Infinix Dev" />
+        </div>
         <div className="app-navbar__brand-copy">
           <div className="app-navbar__brand-name">Esync Sade</div>
           <div className="app-navbar__brand-subline">
