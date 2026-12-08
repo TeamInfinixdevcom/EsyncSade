@@ -7,7 +7,7 @@
 }
 
 .history-card {
-  width: min(1120px, 96vw);
+  width: min(1440px, 98vw);
   border-radius: 24px;
   border: 1px solid rgba(84, 227, 206, 0.35);
   background:
@@ -407,7 +407,7 @@
 
 .history-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
   gap: 14px;
 }
 
