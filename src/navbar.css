@@ -56,15 +56,6 @@
   line-height: 1.2;
 }
 
-@media (min-width: 860px) {
-  .app-navbar__brand {
-    position: absolute;
-    top: 13px;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-}
-
 .app-navbar__brand-subline {
   display: flex;
   align-items: center;

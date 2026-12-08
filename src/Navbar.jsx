@@ -28,7 +28,6 @@ export default function Navbar({ onLogout, user, onSelect, activeSection }) {
           <div className="app-navbar__brand-name">Esync Sade</div>
           <div className="app-navbar__brand-subline">
             <span>Cloud III</span>
-            <span className="app-navbar__version">Nueva versión</span>
           </div>
         </div>
       </div>
