@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { addDoc, collection, getDocs, query, updateDoc, where } from "firebase/firestore";
+import { collection, doc, getDocs, query, where, writeBatch } from "firebase/firestore";
 import { auth, db } from "./firebase";
 import { getUserAgency, sameAgency, normalizeAgency, isGeneralAdmin } from "./userProfile";
 import "./forms.css";
@@ -84,7 +84,9 @@ export default function DevolucionEsims({ user }) {
       const agenciaNormalizada = normalizeAgency(agenciaEsim);
 
       try {
-        await updateDoc(esimDoc.ref, {
+        // Inventario e historial se escriben juntos: o se completan ambos, o ninguno.
+        const batch = writeBatch(db);
+        batch.update(esimDoc.ref, {
           estado: "disponible",
           fechaDevolucion: fecha,
           usuarioDevolucion: usuario,
@@ -94,15 +96,7 @@ export default function DevolucionEsims({ user }) {
           cedula: null,
           fechaUso: null,
         });
-      } catch (updateErr) {
-        console.error("ERROR UPDATE ESIM:", updateErr);
-        setMensaje(`Error: Fallo al actualizar eSIM. ${updateErr.message}`);
-        setLoading(false);
-        return;
-      }
-
-      try {
-        await addDoc(collection(db, "devoluciones"), {
+        batch.set(doc(collection(db, "devoluciones")), {
           serie: esimData.serie || serie,
           usuario,
           fecha,
@@ -113,9 +107,10 @@ export default function DevolucionEsims({ user }) {
           loteId: esimData.loteId || null,
           esimId: esimDoc.id,
         });
+        await batch.commit();
       } catch (devErr) {
-        console.error("ERROR DEVOLUCIONES:", devErr);
-        setMensaje(`Error: Fallo al registrar devolución. ${devErr.message}`);
+        console.error("ERROR DEVOLUCION:", devErr);
+        setMensaje(`Error: No se pudo completar la devolución. ${devErr.message}`);
         setLoading(false);
         return;
       }
