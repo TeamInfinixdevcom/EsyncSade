@@ -12,16 +12,6 @@ const REQUEST_MODES = {
 };
 
 const LOW_STOCK_THRESHOLD = 15;
-const ASSIGNMENT_SEQUENCE = [
-  "Buscando canal disponible...",
-  "Verificando inventario...",
-  "Asignando eSIM...",
-  "Lock acquired",
-];
-
-function wait(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
 
 export default function EsimRequestForm({ user }) {
   const [requestMode, setRequestMode] = useState(REQUEST_MODES.normal);
@@ -35,7 +25,6 @@ export default function EsimRequestForm({ user }) {
   const [agenciasDisponibles, setAgenciasDisponibles] = useState([]);
   const [agenciaSeleccionada, setAgenciaSeleccionada] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [assignmentStep, setAssignmentStep] = useState("");
   const [activeField, setActiveField] = useState("");
   const [serieAsignada, setSerieAsignada] = useState("");
   const agenciaUsuario = getUserAgency(user);
@@ -175,10 +164,6 @@ export default function EsimRequestForm({ user }) {
 
     try {
       setSubmitting(true);
-      for (const [index, step] of ASSIGNMENT_SEQUENCE.entries()) {
-        setAssignmentStep(step);
-        await wait(index === ASSIGNMENT_SEQUENCE.length - 1 ? 220 : 300);
-      }
 
       let serie = "";
       await runTransaction(db, async (transaction) => {
@@ -253,7 +238,6 @@ export default function EsimRequestForm({ user }) {
       setMsg("Error: " + (err.message || "al enviar la solicitud."));
     } finally {
       setSubmitting(false);
-      setTimeout(() => setAssignmentStep(""), 520);
     }
   };
 
@@ -446,13 +430,6 @@ export default function EsimRequestForm({ user }) {
             />
           </div>
         </div>
-
-        {assignmentStep && (
-          <div className="form-system-status" aria-live="polite">
-            <span className="form-system-status__dot" />
-            <span>{assignmentStep}</span>
-          </div>
-        )}
 
         <button
           type="submit"
